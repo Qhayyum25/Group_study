@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Group Finder</title>
+    <!-- Use Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Login View -->
+    <div id="login-view" class="view">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>Welcome to Smart Study Group Finder</h2>
+                <p>Connect with peers at KITS/WGL</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="Alice">
+                </div>
+                <div class="input-group">
+                    <label for="email">College Email</label>
+                    <input type="email" id="email" required placeholder="alice@kits.edu">
+                </div>
+                <div class="input-group">
+                    <label for="role">Role</label>
+                    <select id="role" class="form-select">
+                        <option value="Student">Student</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+                <div class="input-group" id="preferred-subject-group">
+                    <label for="preferred-subject">Preferred Subject</label>
+                    <input type="text" id="preferred-subject" placeholder="e.g. DBMS, OS, AI">
+                </div>
+                <div class="input-group" id="interests-group">
+                    <label for="interests">Specific Interests <span class="text-muted" style="font-weight: normal">(Optional)</span></label>
+                    <input type="text" id="interests" placeholder="e.g. React, Node, Algorithms">
+                </div>
+                <button type="submit" class="btn primary full-width">Join Community</button>
+                <div class="login-actions" style="margin-top: 1rem; text-align: center;">
+                    <button type="button" id="visitor-btn" class="btn text-btn">Continue as Visitor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboard-view" class="view hidden">
+        <nav class="navbar">
+            <div class="nav-brand">Study Groups @ KITS</div>
+            <div class="nav-user">
+                <span id="user-display"></span>
+                <button id="logout-btn" class="btn text-btn">Logout</button>
+            </div>
+        </nav>
+
+        <main class="dashboard-content">
+            <div class="dashboard-header">
+                <div class="search-filter">
+                    <input type="text" id="subject-filter" placeholder="Filter by Subject (e.g. DBMS)">
+                </div>
+                <button id="show-create-modal-btn" class="btn primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="icon"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Create Group
+                </button>
+            </div>
+
+            <div id="admin-panel" class="hidden">
+                <h2 style="margin-bottom: 1rem; color: var(--primary);">Admin Dashboard - User List</h2>
+                <div class="groups-grid" id="users-container" style="margin-bottom: 2rem;">
+                    <!-- Users list here -->
+                </div>
+                <hr style="border-color: var(--border); margin-bottom: 2rem;">
+            </div>
+
+            <div id="recommendations-section" class="hidden">
+                <h2 style="margin-bottom: 1rem;">✨ Recommended for You</h2>
+                <div class="groups-grid" id="recommendations-container" style="margin-bottom: 2rem;">
+                    <!-- Recommended groups -->
+                </div>
+                <hr style="border-color: var(--border); margin-bottom: 2rem;">
+            </div>
+
+            <h2 id="all-groups-title" style="margin-bottom: 1rem;">All Groups</h2>
+            <div class="groups-grid" id="groups-container">
+                <!-- Group cards will be injected here via JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Group Modal -->
+    <div id="create-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create a New Study Group</h3>
+                <button class="close-btn" id="close-create-modal">&times;</button>
+            </div>
+            <form id="create-group-form">
+                <div class="input-group">
+                    <label for="group-subject">Subject</label>
+                    <input type="text" id="group-subject" required placeholder="e.g. DBMS, OS, CN">
+                </div>
+                <div class="input-group">
+                    <label for="group-topic">Specific Topic</label>
+                    <input type="text" id="group-topic" required placeholder="e.g. Normalization, Paging">
+                </div>
+                <div class="input-group">
+                    <label for="group-exam">Exam Target</label>
+                    <input type="text" id="group-exam" required placeholder="e.g. Mid 1, Final Semester">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn secondary" id="cancel-create-btn">Cancel</button>
+                    <button type="submit" class="btn primary">Create Group</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Members Modal -->
+    <div id="members-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Group Members</h3>
+                <button class="close-btn" id="close-members-modal">&times;</button>
+            </div>
+            <div class="group-info-header">
+                <h4 id="members-modal-subject"></h4>
+                <p id="members-modal-topic" class="text-muted"></p>
+            </div>
+            <ul id="members-list" class="members-list">
+                <!-- Members will be injected here via JS -->
+            </ul>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
